@@ -13,10 +13,10 @@ module.exports = {
 	nsfw : false,  // Allow command everywhere or nsfw channels only
 	cooldown: 0,  // seconds the user needs to wait to be able to rerun this command
 
-    async execute(client, message, args){
-        // Command logic
+	async execute(client, message, args){
+        	// Command logic
 		
-    }
+    	}
 }
 ```
 
