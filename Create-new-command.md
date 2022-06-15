@@ -27,27 +27,28 @@ module.exports = {
 ```
 
 # Explaination
+## Attributes
 Here is a little explanation of each attribute a command can have:
-- name: Required parameter, lowercase, no spaces, the name of the command. That name will be used after the prefix.
-- aliases: Array of strings, required but can be empty array, useful for shorter shortcut for the command.
-- examples: Array of string, optional, example of command usage for users,
-- permissions: Array of permissions user needs to be able to run that command.
-- botPermissions: Array of permissions bot need for correct function of the command.
-- hidden: indicates whether this command will be visible to users. It hides the command from help command. 
-- admin: indicates if the command can only be executed by guild admins.
-- dm: Indicates if the command can be executed in bot DM chat too.
-- nsfw: If true, the command only can be executed in nsfw channels.
-- cooldown: min time in ms before each run. This prevents users to spam the command.
-- slashCommand: Boolean, It indicates if this command can be triggered by slash command.
-- Args: Array of args declaration, mainly used for slash commands, but is good to have it on all commands.
+- **name**: Required parameter, lowercase, no spaces, the name of the command. That name will be used after the prefix.
+- **aliases**: Array of strings, required but can be empty array, useful for shorter shortcut for the command.
+- **examples**: Array of string, optional, example of command usage for users,
+- **permissions**: Array of permissions user needs to be able to run that command.
+- **botPermissions**: Array of permissions bot need for correct function of the command.
+- **hidden**: indicates whether this command will be visible to users. It hides the command from help command. 
+- **admin**: indicates if the command can only be executed by guild admins.
+- **dm**: Indicates if the command can be executed in bot DM chat too.
+- **nsfw**: If true, the command only can be executed in nsfw channels.
+- **cooldown**: min time in ms before each run. This prevents users to spam the command.
+- **slashCommand**: Boolean, It indicates if this command can be triggered by slash command.
+- **Args**: Array of args declaration, mainly used for slash commands, but is good to have it on all commands.
   - name: Name of the argument. Shown to user.
   - description: Little description of that argument. shown to user.
   - optional: indicates if the argument is optional or mandatory
-<br>
 
-- execute: The function that the bot will execute when the command is called.
-- executeSlashCommand: If this function is present, when command is called by slash command this function will be executed, if not, normal execute method will be executed. This is useful if the slash command requires different behaviour to work or to use extra features.
-- selectMenu: Executed when interaction happens where the interaction custom id starts with the command name and is from select menu.
+## Methods
+- **execute**: The function that the bot will execute when the command is called.
+- **executeSlashCommand**: If this function is present, when command is called by slash command this function will be executed, if not, normal execute method will be executed. This is useful if the slash command requires different behaviour to work or to use extra features.
+- **selectMenu**: Executed when interaction happens where the interaction custom id starts with the command name and is from select menu.
 
 Notes:
 * If you have the bot in debug mode, the bot will reload the command every time you save the file, you will not need to restart the bot. Errors reloading command will appear in the console.
