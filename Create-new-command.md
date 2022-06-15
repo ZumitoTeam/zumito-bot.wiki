@@ -1,17 +1,23 @@
+# Example
 For creation of new command you just need to create a new js file under any subfolder of <project-path>/commands and start with this template:
 ```javascript
 module.exports = {
-	name : "", // Main command, without prefix, lowercase
-	description : "", // Command description, english
-	aliases : [], // Command alias array, without prefix
-	ussage : '', // Optional
-	examples: [], // Optional
-	permissions: [], // Array of required user permissions on guild to execute the command, Optional
-	botPermissions: [], // Array of required bot permissions on guild to execute the command, Optional
-	hidden : true,  // Show command on command list
-	admin : false,  // Requires user to be admin to run this command
-	nsfw : false,  // Allow command everywhere or nsfw channels only
-	cooldown: 0,  // seconds the user needs to wait to be able to rerun this command
+	name : "", 
+	aliases : [], 
+	examples: [], 
+	permissions: [],
+	botPermissions: [], 
+	hidden : true,  
+	admin : false,  
+	nsfw : false,  
+	cooldown: 0, 
+        slashCommand: true,
+        dm: true,
+        args: [{
+		name: "Arg name displayed to users",
+		description: "Description displayed to users",
+		optional: true,
+	}],
 
 	async execute(client, message, args){
         	// Command logic
@@ -20,5 +26,28 @@ module.exports = {
 }
 ```
 
+# Explaination
+Here is a little explanation of each attribute a command can have:
+- name: Required parameter, lowercase, no spaces, the name of the command. That name will be used after the prefix.
+- aliases: Array of strings, required but can be empty array, useful for shorter shortcut for the command.
+- examples: Array of string, optional, example of command usage for users,
+- permissions: Array of permissions user needs to be able to run that command.
+- botPermissions: Array of permissions bot need for correct function of the command.
+- hidden: indicates whether this command will be visible to users. It hides the command from help command. 
+- admin: indicates if the command can only be executed by guild admins.
+- dm: Indicates if the command can be executed in bot DM chat too.
+- nsfw: If true, the command only can be executed in nsfw channels.
+- cooldown: min time in ms before each run. This prevents users to spam the command.
+- slashCommand: Boolean, It indicates if this command can be triggered by slash command.
+- Args: Array of args declaration, mainly used for slash commands, but is good to have it on all commands.
+  - name: Name of the argument. Shown to user.
+  - description: Little description of that argument. shown to user.
+  - optional: indicates if the argument is optional or mandatory
+<br>
+
+- execute: The function that the bot will execute when the command is called.
+- executeSlashCommand: If this function is present, when command is called by slash command this function will be executed, if not, normal execute method will be executed. This is useful if the slash command requires different behaviour to work or to use extra features.
+- selectMenu: Executed when interaction happens where the interaction custom id starts with the command name and is from select menu.
+
 Notes:
-* If you have the bot in debug mode, the bot will reload command everytime you save the file, you will not need to restart the bot. Errors reloading command will appear in the console.
+* If you have the bot in debug mode, the bot will reload the command every time you save the file, you will not need to restart the bot. Errors reloading command will appear in the console.
