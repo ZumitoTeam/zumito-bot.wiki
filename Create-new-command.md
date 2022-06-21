@@ -17,6 +17,7 @@ module.exports = {
 		name: "Arg name displayed to users",
 		description: "Description displayed to users",
 		optional: true,
+                type: "string",
 	}],
 
 	async execute(client, message, args){
@@ -44,6 +45,15 @@ Here is a little explanation of each attribute a command can have:
   - name: Name of the argument. Shown to user.
   - description: Little description of that argument. shown to user.
   - optional: indicates if the argument is optional or mandatory
+  - type: Indicates the type of the arg. if no type is defined, default type will be "string". it can be one of followings:
+    - string: Text
+    - boolean: true or false
+    - channel: channel mention
+    - integer: number without decimal values
+    - mentionable: mention?
+    - number: Number, accepts decimal values
+    - role: role mention
+    - user: user mention
 
 ## Methods
 - **execute**: The function that the bot will execute when the command is called.
