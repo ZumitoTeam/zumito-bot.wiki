@@ -60,5 +60,22 @@ Here is a little explanation of each attribute a command can have:
 - **executeSlashCommand**: If this function is present, when command is called by slash command this function will be executed, if not, normal execute method will be executed. This is useful if the slash command requires different behaviour to work or to use extra features.
 - **selectMenu**: Executed when interaction happens where the interaction custom id starts with the command name and is from select menu.
 
-Notes:
+## Useful imports
+There is a list of useful things you can import.
+- localization: it allows translate string into multiple languages
+  - import: ```require("@modules/localization.js");```
+  - ussage: Documentation work in progress.
+- Embed footer template: It allows you to set footer of an embed to the main bot footer template
+  - Import: ```const { getFooter } = require("@modules/utils/data.js");```
+  - Ussage: 
+    ```js
+      const embed = new Discord.MessageEmbed()
+      .setFooter({ text: getFooter((message.author || message.member.user).tag), iconURL: (message.author || message.user).avatarURL({ dynamic: true }) })
+    ```
+- Custom emojis: It contains a list of emoji definitions of custom emojis.
+  - Import: ```const emojis = require('@config/emojis.js');```
+  - Ussage: ```emojis.channel```
+  - Emoji definitions: https://github.com/fernandomema/Zumito/blob/main/config/emojis.js
+
+## Notes
 * If you have the bot in debug mode, the bot will reload the command every time you save the file, you will not need to restart the bot. Errors reloading command will appear in the console.
